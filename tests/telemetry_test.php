@@ -33,7 +33,6 @@ namespace local_annoto;
  * @covers     \local_annoto\telemetry
  */
 final class telemetry_test extends \advanced_testcase {
-
     /**
      * Turn telemetry on, the way an admin saving the settings does.
      */
@@ -211,6 +210,9 @@ final class telemetry_test extends \advanced_testcase {
     public function test_site_env_setting(): void {
         global $CFG;
         $CFG->wwwroot = 'https://moodle-test.example.edu';
+        // The plugin install persists siteenv's default (a guess from the install-time wwwroot);
+        // clear it so the guess fallback from the current wwwroot is exercised.
+        unset_config('siteenv', 'local_annoto');
         $this->assertSame('test', telemetry::get_site_env());
         set_config('siteenv', 'production', 'local_annoto');
         $this->assertSame('production', telemetry::get_site_env());
@@ -256,5 +258,4 @@ final class telemetry_test extends \advanced_testcase {
         $this->assertStringContainsString('h5p', $env['video_plugins']);
         $this->assertLessThanOrEqual(telemetry::MAX_PARAM_LEN, strlen($env['video_plugins']));
     }
-
 }

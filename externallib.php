@@ -21,6 +21,7 @@
  * @copyright Annoto Ltd.
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die;
 
 require_once($CFG->libdir . '/externallib.php');
@@ -109,6 +110,7 @@ class local_annoto_external extends external_api {
 
     /**
      * Sets the completion data for a user.
+     *
      * @param string $jsondata JSON encoded completion data
      * @return array result of set_completion
      */

@@ -33,7 +33,6 @@ namespace local_annoto;
  * @covers     \local_annoto\task\completion
  */
 final class completion_task_test extends \advanced_testcase {
-
     /** @var int Required percentage of the video watched. */
     const REQUIRED_TOTALVIEW = 80;
 
@@ -77,8 +76,12 @@ final class completion_task_test extends \advanced_testcase {
      */
     protected function stored_state(int $cmid, int $userid): int {
         global $DB;
-        return (int)$DB->get_field('course_modules_completion', 'completionstate',
-            ['coursemoduleid' => $cmid, 'userid' => $userid], MUST_EXIST);
+        return (int) $DB->get_field(
+            'course_modules_completion',
+            'completionstate',
+            ['coursemoduleid' => $cmid, 'userid' => $userid],
+            MUST_EXIST
+        );
     }
 
     /**
@@ -95,8 +98,12 @@ final class completion_task_test extends \advanced_testcase {
         $course = $gen->create_course(['enablecompletion' => 1]);
         $page = $gen->create_module('page', ['course' => $course->id]);
         // Annoto completion owns the activity's tracking, as lib.php sets it on save.
-        $DB->set_field('course_modules', 'completion', annoto_completion::COMPLETION_TRACKING_AUTOMATIC,
-            ['id' => $page->cmid]);
+        $DB->set_field(
+            'course_modules',
+            'completion',
+            annoto_completion::COMPLETION_TRACKING_AUTOMATIC,
+            ['id' => $page->cmid]
+        );
         rebuild_course_cache($course->id, true);
 
         $completionid = $DB->insert_record('local_annoto_completion', (object)[
@@ -121,9 +128,14 @@ final class completion_task_test extends \advanced_testcase {
         // The teacher marks the learner complete from the Activity completion report.
         $this->setUser($teacher);
         $completion->update_state($cm, COMPLETION_COMPLETE, $overridden->id, true);
-        $this->assertEquals($teacher->id,
-            $DB->get_field('course_modules_completion', 'overrideby',
-                ['coursemoduleid' => $page->cmid, 'userid' => $overridden->id]));
+        $this->assertEquals(
+            $teacher->id,
+            $DB->get_field(
+                'course_modules_completion',
+                'overrideby',
+                ['coursemoduleid' => $page->cmid, 'userid' => $overridden->id]
+            )
+        );
 
         // A learner completed earlier with no teacher override.
         $DB->insert_record('course_modules_completion', (object)[
